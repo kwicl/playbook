@@ -1,18 +1,26 @@
-# Structure des données (document `vision/state`, version 3)
+# Structure des données (document `vision/state`, version 5)
 
 ```
 {
-  v: 3,
+  v: 5,
   axes:     [{ id, n (nom), k (couleur), def (objectif final) }],
   stations: [{ id, t (titre), d ("AAAA-MM"), a (id du bandeau), s (done|doing|plan|fore),
-               k (st|sub|fin), g (chiffre visé), n (notes), o (id d'un objectif lié) }],
+               k (st|sub|fin), g (chiffre visé), n (notes), o (id d'un objectif lié),
+               j ("1" ou "15" : jour du mois, absent = 15) }],
   links:    [{ id, from, to, d ("AAAA-MM"), t (fusion|corr), n (raison) }],
   obj:      [{ id, a (id du bandeau), t, u (unité), s0 (départ), v (valeur actuelle), g (cible),
                from, dl ("AAAA-MM"), r (résultat concret), det (détail des moyens),
-               m: [{ id, t, d, x (fait) }], log: [{ d, v, n }] }]
+               m: [{ id, t, d, x (fait) }], log: [{ d, v, n }] }],
+  real:     [{ id, t (ce qui s'est passé), d ("AAAA-MM"), a (id du bandeau),
+               st (id de la station prévue correspondante, ou ""), n (détails), j ("1" ou "15") }],
+  xl:       [{ id, from, to (id d'une station ou d'un fait réel), n (raison) }]
 }
 ```
 
 Couleurs de bandeau (`k`) : bleu, rouge, violet, turquoise, magenta, indigo, ardoise, noir.
 
 Migrations : un état sans `axes`, `links` ou `k` reçoit les valeurs par défaut. Un état ancien avec `ind` (indicateurs) est converti en `obj`.
+
+Version 5 : ajout de `real` (volet Réel) et `xl` (liaisons entre points). Un état v4 reçoit `real: []` et `xl: []`, rien n'est effacé. Supprimer un point retire ses liaisons `xl` et vide le `st` des faits réels qui le visaient.
+Champ `j` (facultatif) : un point sans `j` reste placé au 15 du mois, comme avant.
+Champ `c` (facultatif) sur `stations` et `obj` : coût `{ t: "acq" (acquisition) | "rev" (revient futur estimé), e: montant estimé en DH, r: dépensé à ce jour en DH, n: détail du calcul }`. Absent = aucun coût saisi.

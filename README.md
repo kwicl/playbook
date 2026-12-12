@@ -1,6 +1,6 @@
 # SkyAra
 
-Application de suivi de vision sur 6 ans (janvier 2026 à décembre 2031) : une carte de métro verticale avec des bandeaux (lignes), des stations, des liaisons datées, et des objectifs chiffrés avec leurs moyens et leur suivi.
+Application de suivi de vision sur 11 ans (janvier 2026 à décembre 2036) : une carte de métro verticale avec des bandeaux (lignes), des stations, des liaisons datées, et des objectifs chiffrés avec leurs moyens et leur suivi.
 
 ## Ouvrir l'application
 - Version en ligne (données enregistrées) : https://claude.ai/artifact/4XQw2vY3AVhj6LF96uvWQJ

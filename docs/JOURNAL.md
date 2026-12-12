@@ -17,4 +17,26 @@
 - 2026-11-01 : « إِنْ شَاءَ ٱللَّهُ » seul, en doré, grand, sous le titre (Amiri Quran). Badge vert retiré. `versions/skyara_v9_avant-dore-simple.html` : état précédent.
 - 2026-11-01 : « إِنْ شَاءَ ٱللَّهُ » doré réduit, placé à côté du titre SkyAra. `versions/skyara_v10_avant-petit-arabe.html` : état précédent.
 - 2026-11-01 : titre « SkyAra » remplacé par « Playbook » (même police). `versions/skyara_v12_avant-playbook.html` : état précédent.
-- 2026-11-01 : icône « إِنْ شَاءَ ٱللَّهُ » dorée sur vert (dossier `icons/`, manifeste), synchronisation entre appareils (`onSnapshot`).
+- 2026-11-01 : synchronisation sur tous les appareils et installation sur téléphone.
+  - Données enregistrées dans la capacité `db` (document `vision/state`), avec une copie locale de secours dans le navigateur (localStorage, clé `skyara`, qui remplace `cap2031`).
+  - Voyant d'état dans l'en-tête : « Enregistré sur tous tes appareils » ou « Copie locale uniquement ».
+  - Icônes (`icons/`) et `manifest.webmanifest` pour installer l'application sur l'écran d'accueil.
+  - `versions/skyara_v13_avant-sync.html` : état juste avant ces changements.
+- 2026-12-12 : horizon étendu à décembre 2036 (11 ans) et nouveaux objectifs saisis dans la base en ligne.
+  - `NY=11`, dates possibles jusqu'à `2036-12`, couleurs des années réutilisées en boucle (`i%6`).
+  - Trois bandeaux : Immobilier (2 immeubles R+2 de 100 m², 6 appartements vendus fin 2028, chiffres tirés du devis Skyara du 22/02/2026), Carrière (anglais C1 puis prêt pour VP Sales AMEA fin 2031), Actifs et effet exponentiel (réinvestissement à chaque cycle, patrimoine visé ≈ 10 M DH fin 2036).
+  - `versions/skyara_v14_avant-2036.html` : état juste avant ces changements.
+- 2026-12-12 : volet « Réel » et liaisons entre points.
+  - Faits réels (`real`) : points orange lumineux sur une ligne parallèle à la ligne prévue, reliés par un fil pointillé à la station prévue. Fiche avec écart (en avance, dans les temps, en retard).
+  - Liaisons entre points (`xl`) de bandeaux différents, prévus ou réels : courbe lumineuse aux couleurs des deux bandeaux. Gérées depuis la fiche d'un point ou la section « Liaisons entre points ».
+  - Style inspiré de l'image fournie : lueurs, thème sombre bleu nuit, colonnes plus espacées. Nouvel indicateur « Réel tracé », vue Liste qui inclut le réel.
+  - `versions/skyara_v15_avant-reel.html` : état juste avant ces changements.
+- 2026-12-12 : échelle de la carte au mois (nom de chaque mois) avec un petit trait tous les 15 jours. Hauteur d'une année : 330 px (avant 190).
+- 2026-12-12 : chaque station et fait réel peut être placé au 1er ou au 15 du mois (champ `j`, choix « Jour » dans la fiche). Traits de l'échelle alignés sur les vraies dates. `versions/skyara_v16_avant-jour.html` : état précédent.
+- 2026-12-12 : partie « Coût » pour chaque objectif chiffré et chaque station ou sous-objectif (champ `c`) : nature (acquisition ou revient futur estimé), montant estimé, dépensé, détail, reste ou dépassement. Totaux : coût des étapes liées sous chaque objectif, coûts estimés par bandeau. `versions/skyara_v17_avant-couts.html` : état précédent.
+- 2026-12-12 : design inspiré de `Crono.jpg` (chronologie imprimée) : fond papier, lignes fines aux grandes courbes, nœuds à anneau, objectif final en gros cercle couleur de ligne, étiquettes en couleur de ligne avec date en italique, années à gauche et à droite, bandes neutres, polices Fira Sans / Fira Sans Condensed, sans lueurs. En-tête réduit à « Playbook إن شاء الله ». Thème sombre en charbon chaud. `versions/skyara_v18_avant-crono.html` : état précédent.
+- 2026-12-12 : sauvegarde. Fichier `sauvegardes/playbook-2026-12-12.json` (copie de `vision/state`, version 5 de la base). Section « Sauvegarde » avec un bouton « Copier mes données » (presse-papiers, ou texte sélectionné si la copie automatique est refusée).
+- 2026-12-12 : bloc « Coût » retiré de la fiche et des objectifs chiffrés, ainsi que les totaux. La fiche garde une ligne compacte (estimé, dépensé, nature). Sur la carte, survoler un sous-objectif, un objectif final ou un point qui a un coût affiche une case de coût. Les coûts déjà saisis sur les objectifs restent stockés (champ `c`). `versions/skyara_v19_avant-cout-survol.html` : état précédent.
+- 2026-12-12 : carte adaptée au smartphone. Vue Carte par défaut, ajustée à la largeur de l'écran (largeur de carte resserrée sur téléphone). Zoom de 30 % à 250 % : pincement à deux doigts, boutons − / + / « Ajuster à l'écran », Ctrl + molette. Sur écran tactile, la case de coût s'affiche sur le point sélectionné. `versions/skyara_v20_avant-zoom-mobile.html` : état précédent.
+- 2026-12-12 : titre remplacé par le logo « PLAYbook » avec la calligraphie (`logo/playbook-original.png`). Fond papier rendu transparent ; version claire (couleurs d'origine) et version sombre (PLAY crème, book et calligraphie or) intégrées en WebP dans `index.html`, choisies selon le thème. Script : `logo/detourer.py`. `versions/skyara_v21_avant-logo.html` : état précédent.
+- 2026-12-12 : nouvelle icône (carte en tissu brodée, `logo/icone-original.webp`), recadrée sans la marge beige. Intégrée dans `index.html` (icône iOS 180 px et icône d'onglet 64 px) et dans `icons/` (180, 192, 512, 1024, 64). Anciennes icônes dans `icons/ancien/`. Couleurs du manifest passées au papier `#f4f0e6`. `versions/skyara_v22_avant-icone.html` : état précédent.

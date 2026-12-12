@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "skyara",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "require('http').createServer((q,r)=>{if(q.url.split('?')[0]!=='/'){r.writeHead(404);return r.end()}require('fs').readFile('index.html','utf8',(e,h)=>{if(e){r.writeHead(500);return r.end(String(e))}r.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});r.end('<!doctype html><html lang=fr><head><style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>'+h+'</body></html>')})}).listen(8931,'127.0.0.1',()=>console.log('http://localhost:8931'))"
+      ],
+      "port": 8931
+    }
+  ]
+}

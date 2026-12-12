@@ -1,0 +1,603 @@
+{
+  "axes": [
+    {
+      "def": "Deux immeubles R+2 de 100 m² chacun, soit 6 appartements, construits et vendus d'ici décembre 2028.",
+      "id": "imm",
+      "k": "rouge",
+      "n": "Immobilier : 2 immeubles"
+    },
+    {
+      "def": "Communiquer avec aisance en anglais et être prêt pour un poste senior de VP Sales région AMEA.",
+      "id": "pro",
+      "k": "bleu",
+      "n": "Carrière : VP Sales AMEA"
+    },
+    {
+      "def": "D'ici décembre 2036, un maximum d'actifs : chaque projet finance le suivant, plus grand.",
+      "id": "act",
+      "k": "violet",
+      "n": "Actifs et effet exponentiel"
+    }
+  ],
+  "links": [
+    {
+      "d": "2029-01",
+      "from": "imm",
+      "id": "l1",
+      "n": "Le bénéfice des 6 appartements devient l'apport du projet suivant.",
+      "t": "corr",
+      "to": "act"
+    },
+    {
+      "d": "2032-01",
+      "from": "pro",
+      "id": "l2",
+      "n": "Le salaire de VP Sales augmente l'épargne investie chaque mois.",
+      "t": "corr",
+      "to": "act"
+    }
+  ],
+  "obj": [
+    {
+      "a": "imm",
+      "det": "Base : ton devis Skyara 100 m² du 22/02/2026. Par immeuble : terrain 390 000 DH, notaire 30 000 DH, divers 30 000 DH, total ≈ 1 115 784 DH. Sources possibles : épargne, crédit, associé, ventes sur plan.",
+      "dl": "2027-06",
+      "from": "2026-12",
+      "g": 2231568,
+      "id": "imm_fin",
+      "log": [],
+      "m": [
+        {
+          "d": "2027-01",
+          "id": "imm_fin_m0",
+          "t": "Mettre à jour le devis avec les prix d'aujourd'hui",
+          "x": false
+        },
+        {
+          "d": "2027-02",
+          "id": "imm_fin_m1",
+          "t": "Comparer 3 offres de crédit",
+          "x": false
+        },
+        {
+          "d": "2027-02",
+          "id": "imm_fin_m2",
+          "t": "Décider : seul, avec un associé ou ventes sur plan",
+          "x": false
+        },
+        {
+          "d": "2027-01",
+          "id": "imm_fin_m3",
+          "t": "Ouvrir un compte dédié au projet",
+          "x": false
+        }
+      ],
+      "r": "Les 2 terrains, les frais et les 2 chantiers financés avant le premier coup de pioche.",
+      "s0": 0,
+      "t": "Réunir le financement des 2 immeubles",
+      "u": "DHS",
+      "v": 0
+    },
+    {
+      "a": "imm",
+      "det": "Matériaux estimés par immeuble : 10,9 t d'acier, 915 sacs de ciment, 13 728 briques, 92 m³ de béton. Chantier 2 décalé de 3 mois pour garder les mêmes équipes.",
+      "dl": "2028-09",
+      "from": "2027-03",
+      "g": 100,
+      "id": "imm_chantier",
+      "log": [],
+      "m": [
+        {
+          "d": "2027-02",
+          "id": "imm_chantier_m0",
+          "t": "Vérifier titre foncier, urbanisme et COS 2,1 avec le notaire",
+          "x": false
+        },
+        {
+          "d": "2027-03",
+          "id": "imm_chantier_m1",
+          "t": "Choisir l'architecte et le bureau d'études",
+          "x": false
+        },
+        {
+          "d": "2027-04",
+          "id": "imm_chantier_m2",
+          "t": "Déposer les permis",
+          "x": false
+        },
+        {
+          "d": "2027-06",
+          "id": "imm_chantier_m3",
+          "t": "Comparer 3 devis d'entreprises",
+          "x": false
+        },
+        {
+          "d": "",
+          "id": "imm_chantier_m4",
+          "t": "Visiter les chantiers chaque semaine",
+          "x": false
+        },
+        {
+          "d": "2028-06",
+          "id": "imm_chantier_m5",
+          "t": "Réception des travaux immeuble 1",
+          "x": false
+        },
+        {
+          "d": "2028-09",
+          "id": "imm_chantier_m6",
+          "t": "Réception des travaux immeuble 2",
+          "x": false
+        }
+      ],
+      "r": "Deux immeubles R+2 livrés, conformes au permis : RDC 84 m², 1er et 2e étage 90,5 m² chacun.",
+      "s0": 0,
+      "t": "Construire les 2 immeubles",
+      "u": "% d'avancement",
+      "v": 0
+    },
+    {
+      "a": "imm",
+      "det": "Prix visé : 6 600 DH/m². Marge nette visée : 22 %. Commencer la commercialisation dès le gros œuvre.",
+      "dl": "2028-12",
+      "from": "2027-06",
+      "g": 6,
+      "id": "imm_vente",
+      "log": [],
+      "m": [
+        {
+          "d": "2027-12",
+          "id": "imm_vente_m0",
+          "t": "Fixer le prix de chaque appartement",
+          "x": false
+        },
+        {
+          "d": "2028-02",
+          "id": "imm_vente_m1",
+          "t": "Préparer plans, photos et annonce",
+          "x": false
+        },
+        {
+          "d": "2028-03",
+          "id": "imm_vente_m2",
+          "t": "Signer avec 1 ou 2 agences",
+          "x": false
+        },
+        {
+          "d": "2028-03",
+          "id": "imm_vente_m3",
+          "t": "Ouvrir les ventes sur plan",
+          "x": false
+        },
+        {
+          "d": "2028-12",
+          "id": "imm_vente_m4",
+          "t": "Signer les 6 actes chez le notaire",
+          "x": false
+        }
+      ],
+      "r": "6 actes de vente signés. Chiffre d'affaires ≈ 3,1 M DH, bénéfice net ≈ 696 000 DH après la taxe de 20 %.",
+      "s0": 0,
+      "t": "Vendre les 6 appartements",
+      "u": "appartements vendus",
+      "v": 0
+    },
+    {
+      "a": "pro",
+      "det": "Rythme : 30 min par jour et 2 séances de conversation par semaine, soit environ 5 h par semaine. Vocabulaire de la vente et de la négociation en priorité.",
+      "dl": "2028-06",
+      "from": "2026-12",
+      "g": 400,
+      "id": "pro_anglais",
+      "log": [],
+      "m": [
+        {
+          "d": "2027-01",
+          "id": "pro_anglais_m0",
+          "t": "Passer un test de niveau",
+          "x": false
+        },
+        {
+          "d": "",
+          "id": "pro_anglais_m1",
+          "t": "Pratiquer 30 min chaque jour",
+          "x": false
+        },
+        {
+          "d": "",
+          "id": "pro_anglais_m2",
+          "t": "2 séances de conversation par semaine avec un professeur",
+          "x": false
+        },
+        {
+          "d": "",
+          "id": "pro_anglais_m3",
+          "t": "Faire un point hebdomadaire en anglais au travail",
+          "x": false
+        },
+        {
+          "d": "",
+          "id": "pro_anglais_m4",
+          "t": "Lire un article business en anglais par jour",
+          "x": false
+        },
+        {
+          "d": "2028-06",
+          "id": "pro_anglais_m5",
+          "t": "Passer le certificat C1",
+          "x": false
+        }
+      ],
+      "r": "Mener une réunion commerciale et négocier en anglais sans préparer chaque phrase. Certificat C1.",
+      "s0": 0,
+      "t": "Parler anglais avec aisance en réunion",
+      "u": "h de pratique",
+      "v": 0
+    },
+    {
+      "a": "pro",
+      "det": "Six compétences à valider une par une. Chacune compte quand une preuve existe : un résultat, un retour d'un manager, un certificat.",
+      "dl": "2031-12",
+      "from": "2027-01",
+      "g": 6,
+      "id": "pro_vp",
+      "log": [],
+      "m": [
+        {
+          "d": "2027-06",
+          "id": "pro_vp_m0",
+          "t": "Trouver un mentor qui a été VP Sales",
+          "x": false
+        },
+        {
+          "d": "2028-06",
+          "id": "pro_vp_m1",
+          "t": "Suivre une formation leadership et management",
+          "x": false
+        },
+        {
+          "d": "2029-06",
+          "id": "pro_vp_m2",
+          "t": "Gérer un budget ou un P&L commercial",
+          "x": false
+        },
+        {
+          "d": "2029-12",
+          "id": "pro_vp_m3",
+          "t": "Animer une équipe sur plusieurs pays",
+          "x": false
+        },
+        {
+          "d": "",
+          "id": "pro_vp_m4",
+          "t": "Construire un réseau AMEA sur LinkedIn",
+          "x": false
+        },
+        {
+          "d": "2031-06",
+          "id": "pro_vp_m5",
+          "t": "Écrire 5 réussites chiffrées pour mes entretiens",
+          "x": false
+        }
+      ],
+      "r": "Un profil prêt pour un poste de VP Sales région AMEA : anglais, leadership, P&L, réseau et résultats chiffrés.",
+      "s0": 0,
+      "t": "Se préparer au poste VP Sales AMEA",
+      "u": "compétences validées",
+      "v": 0
+    },
+    {
+      "a": "act",
+      "det": "Effet exponentiel : le bénéfice de chaque cycle est réinvesti en entier. Hypothèse : le patrimoine double tous les 2 ans (0,7 → 1,4 → 2,8 → 5,6 → 11 M DH).",
+      "dl": "2036-12",
+      "from": "2029-01",
+      "g": 10000000,
+      "id": "act_patrimoine",
+      "log": [],
+      "m": [
+        {
+          "d": "2029-03",
+          "id": "act_patrimoine_m0",
+          "t": "Réinvestir tout le bénéfice du cycle 1",
+          "x": false
+        },
+        {
+          "d": "",
+          "id": "act_patrimoine_m1",
+          "t": "Faire un bilan du patrimoine chaque année",
+          "x": false
+        },
+        {
+          "d": "",
+          "id": "act_patrimoine_m2",
+          "t": "Lancer un nouveau cycle tous les 2 ans",
+          "x": false
+        },
+        {
+          "d": "",
+          "id": "act_patrimoine_m3",
+          "t": "Garder une réserve de sécurité de 6 mois",
+          "x": false
+        }
+      ],
+      "r": "Un patrimoine net d'environ 10 M DH fin 2036, à ajuster après le premier cycle.",
+      "s0": 0,
+      "t": "Faire croître le patrimoine net",
+      "u": "DHS",
+      "v": 0
+    },
+    {
+      "a": "act",
+      "det": "Une partie des appartements construits n'est pas vendue mais louée. Les loyers financent les cycles suivants.",
+      "dl": "2036-12",
+      "from": "2031-01",
+      "g": 5,
+      "id": "act_revenus",
+      "log": [],
+      "m": [
+        {
+          "d": "",
+          "id": "act_revenus_m0",
+          "t": "Décider quels lots garder à chaque cycle",
+          "x": false
+        },
+        {
+          "d": "2033-06",
+          "id": "act_revenus_m1",
+          "t": "Garder le premier lot en location",
+          "x": false
+        }
+      ],
+      "r": "Cinq actifs gardés (appartements loués ou autres) qui paient chaque mois.",
+      "s0": 0,
+      "t": "Garder des actifs qui rapportent chaque mois",
+      "u": "actifs",
+      "v": 0
+    }
+  ],
+  "stations": [
+    {
+      "a": "imm",
+      "d": "2027-01",
+      "g": "≈ 2,23 M DH (2 × 1,12 M DH)",
+      "id": "s1",
+      "k": "st",
+      "n": "",
+      "o": "imm_fin",
+      "s": "plan",
+      "t": "Budget et financement des 2 immeubles arrêtés"
+    },
+    {
+      "a": "imm",
+      "d": "2027-03",
+      "g": "3 900 DH/m², titre foncier vérifié",
+      "id": "s2",
+      "k": "sub",
+      "n": "",
+      "o": "imm_chantier",
+      "s": "plan",
+      "t": "2 terrains de 100 m² achetés"
+    },
+    {
+      "a": "imm",
+      "d": "2027-06",
+      "g": "Architecte et bureau d'études",
+      "id": "s3",
+      "k": "sub",
+      "n": "",
+      "o": "imm_chantier",
+      "s": "plan",
+      "t": "Permis de construire R+2 obtenus"
+    },
+    {
+      "a": "imm",
+      "d": "2027-07",
+      "g": "",
+      "id": "s4",
+      "k": "st",
+      "n": "",
+      "o": "imm_chantier",
+      "s": "fore",
+      "t": "Début du chantier, immeuble 1"
+    },
+    {
+      "a": "imm",
+      "d": "2027-10",
+      "g": "",
+      "id": "s5",
+      "k": "st",
+      "n": "",
+      "o": "imm_chantier",
+      "s": "fore",
+      "t": "Début du chantier, immeuble 2"
+    },
+    {
+      "a": "imm",
+      "d": "2028-03",
+      "g": "",
+      "id": "s6",
+      "k": "st",
+      "n": "",
+      "o": "imm_chantier",
+      "s": "fore",
+      "t": "Gros œuvre terminé, immeuble 1"
+    },
+    {
+      "a": "imm",
+      "d": "2028-06",
+      "g": "6 600 DH/m² visés",
+      "id": "s7",
+      "k": "sub",
+      "n": "",
+      "o": "imm_vente",
+      "s": "fore",
+      "t": "Immeuble 1 livré, 3 appartements en vente"
+    },
+    {
+      "a": "imm",
+      "d": "2028-09",
+      "g": "6 600 DH/m² visés",
+      "id": "s8",
+      "k": "sub",
+      "n": "",
+      "o": "imm_vente",
+      "s": "fore",
+      "t": "Immeuble 2 livré, 3 appartements en vente"
+    },
+    {
+      "a": "imm",
+      "d": "2028-12",
+      "g": "CA ≈ 3,1 M DH, bénéfice net ≈ 696 000 DH",
+      "id": "s9",
+      "k": "fin",
+      "n": "",
+      "o": "imm_vente",
+      "s": "fore",
+      "t": "6 appartements vendus"
+    },
+    {
+      "a": "pro",
+      "d": "2027-01",
+      "g": "Point de départ mesuré",
+      "id": "s10",
+      "k": "st",
+      "n": "",
+      "o": "pro_anglais",
+      "s": "plan",
+      "t": "Test de niveau d'anglais passé"
+    },
+    {
+      "a": "pro",
+      "d": "2027-06",
+      "g": "Réunions suivies sans difficulté",
+      "id": "s11",
+      "k": "sub",
+      "n": "",
+      "o": "pro_anglais",
+      "s": "fore",
+      "t": "Anglais niveau B2"
+    },
+    {
+      "a": "pro",
+      "d": "2027-12",
+      "g": "Devant un client ou la direction",
+      "id": "s12",
+      "k": "sub",
+      "n": "",
+      "o": "pro_anglais",
+      "s": "fore",
+      "t": "Première présentation commerciale en anglais"
+    },
+    {
+      "a": "pro",
+      "d": "2028-06",
+      "g": "IELTS ou TOEIC",
+      "id": "s13",
+      "k": "sub",
+      "n": "",
+      "o": "pro_anglais",
+      "s": "fore",
+      "t": "Anglais niveau C1, certificat obtenu"
+    },
+    {
+      "a": "pro",
+      "d": "2029-06",
+      "g": "",
+      "id": "s14",
+      "k": "sub",
+      "n": "",
+      "o": "pro_vp",
+      "s": "fore",
+      "t": "Responsabilité élargie à plusieurs pays AMEA"
+    },
+    {
+      "a": "pro",
+      "d": "2030-12",
+      "g": "Head ou Director Sales",
+      "id": "s15",
+      "k": "sub",
+      "n": "",
+      "o": "pro_vp",
+      "s": "fore",
+      "t": "Poste de direction régionale"
+    },
+    {
+      "a": "pro",
+      "d": "2031-12",
+      "g": "Candidature ou promotion",
+      "id": "s16",
+      "k": "fin",
+      "n": "",
+      "o": "pro_vp",
+      "s": "fore",
+      "t": "Prêt pour le poste VP Sales AMEA"
+    },
+    {
+      "a": "act",
+      "d": "2029-03",
+      "g": "≈ 696 000 DH",
+      "id": "s17",
+      "k": "st",
+      "n": "",
+      "o": "act_patrimoine",
+      "s": "fore",
+      "t": "Bénéfice des 6 appartements réinvesti"
+    },
+    {
+      "a": "act",
+      "d": "2030-12",
+      "g": "Patrimoine visé ≈ 1,4 M DH",
+      "id": "s18",
+      "k": "sub",
+      "n": "",
+      "o": "act_patrimoine",
+      "s": "fore",
+      "t": "Cycle 2 : 4 immeubles"
+    },
+    {
+      "a": "act",
+      "d": "2032-12",
+      "g": "Patrimoine visé ≈ 2,8 M DH",
+      "id": "s19",
+      "k": "sub",
+      "n": "",
+      "o": "act_patrimoine",
+      "s": "fore",
+      "t": "Cycle 3 : 8 immeubles"
+    },
+    {
+      "a": "act",
+      "d": "2033-06",
+      "g": "Un revenu chaque mois",
+      "id": "s20",
+      "k": "sub",
+      "n": "",
+      "o": "act_revenus",
+      "s": "fore",
+      "t": "Premier actif gardé en location"
+    },
+    {
+      "a": "act",
+      "d": "2034-12",
+      "g": "",
+      "id": "s21",
+      "k": "sub",
+      "n": "",
+      "o": "act_patrimoine",
+      "s": "fore",
+      "t": "Cycle 4 : patrimoine ≈ 5,6 M DH"
+    },
+    {
+      "a": "act",
+      "d": "2036-12",
+      "g": "Patrimoine visé ≈ 10 M DH",
+      "id": "s22",
+      "k": "fin",
+      "n": "",
+      "o": "act_patrimoine",
+      "s": "fore",
+      "t": "Maximum d'actifs, effet exponentiel"
+    }
+  ],
+  "v": 4
+}

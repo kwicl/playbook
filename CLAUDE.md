@@ -1,7 +1,7 @@
 # SkyAra : consignes de projet
 
 ## But
-Application personnelle de suivi d'une vision sur 6 ans (2026-2031) pour Donne, en français. Le propriétaire est débutant : expliquer simplement, étape par étape.
+Application personnelle de suivi d'une vision sur 11 ans (2026-2036) pour Donne, en français. Le propriétaire est débutant : expliquer simplement, étape par étape.
 
 ## Règles
 - Répondre en français.
@@ -15,3 +15,4 @@ Application personnelle de suivi d'une vision sur 6 ans (2026-2031) pour Donne, 
 - Artefact en ligne : https://claude.ai/artifact/4XQw2vY3AVhj6LF96uvWQJ
 - Capacité utilisée : `db` (document `vision/state`). Republier `index.html` sur la même adresse garde les données.
 - Avant une grosse modification, copier `index.html` dans `versions/`.
+- Sauvegardes des données : `sauvegardes/playbook-AAAA-MM-JJ.json`, copie du document `vision/state`. En refaire une avant toute modification du modèle de données.
