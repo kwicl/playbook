@@ -17,7 +17,9 @@
 }
 ```
 
-Sur Vercel, le même objet est stocké dans Upstash Redis, clé `skyara:state`, sous la forme `{ data: <objet ci-dessus>, t: <date d'enregistrement en ms> }`. L'état précédent est gardé dans `skyara:state:precedent`. Le code secret de chaque appareil est dans localStorage, clé `skyara_key`.
+Hors claude.ai, le même objet est stocké dans une feuille Google Sheets par le script `google/Code.gs` : onglet `etat`, A1 = date d'enregistrement en ms, A2 et suivantes = le JSON découpé en morceaux de 40 000 caractères. L'état précédent est gardé dans l'onglet `precedent`. Sur chaque appareil, localStorage garde le lien du script (clé `skyara_sheet`) et le code secret (clé `skyara_key`).
+
+Avant le 2026-12-19, ces données étaient dans Upstash Redis (clé `skyara:state`). Elles y restent ; la copie locale de chaque appareil remplit la feuille au premier branchement.
 
 Couleurs de bandeau (`k`) : bleu, rouge, violet, turquoise, magenta, indigo, ardoise, noir.
 

@@ -4,7 +4,7 @@ Application de suivi de vision sur 11 ans (janvier 2026 à décembre 2036) : une
 
 ## Ouvrir l'application
 - Version en ligne (données enregistrées) : https://claude.ai/artifact/4XQw2vY3AVhj6LF96uvWQJ
-- Version Vercel (déployée depuis GitHub `kwicl/playbook`) : données synchronisées entre appareils par `api/state.js` et une base Upstash Redis. Un code secret est demandé une fois par appareil (touche le texte de synchro en haut).
+- Version Vercel (déployée depuis GitHub `kwicl/playbook`) : données synchronisées entre appareils par une feuille Google Sheets (script `google/Code.gs`). Le lien du script et un code secret sont demandés une fois par appareil (touche le texte de synchro en haut). Mise en place : `docs/GOOGLE-SHEETS.md`.
 - Version locale : ouvrir `index.html` dans un navigateur. Les données sont alors gardées dans le navigateur uniquement (localStorage, clé `skyara`).
 
 ## Contenu de l'application
@@ -16,7 +16,8 @@ Application de suivi de vision sur 11 ans (janvier 2026 à décembre 2036) : une
 
 ## Arborescence
 - `index.html` : toute l'application (HTML, CSS, JavaScript dans un seul fichier)
-- `api/state.js` : synchronisation des données sur Vercel (lecture et enregistrement dans Upstash Redis)
+- `google/Code.gs` : script Google Apps Script qui lit et enregistre les données dans la feuille Google
+- `docs/GOOGLE-SHEETS.md` : étapes pour créer la feuille et relier les appareils
 - `docs/DONNEES.md` : structure des données
 - `docs/JOURNAL.md` : historique des versions
 - `versions/` : sauvegardes de versions précédentes
