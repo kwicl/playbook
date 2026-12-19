@@ -14,5 +14,6 @@ Application personnelle de suivi d'une vision sur 11 ans (2026-2036) pour Donne,
 ## Publication
 - Artefact en ligne : https://claude.ai/artifact/4XQw2vY3AVhj6LF96uvWQJ
 - Capacité utilisée : `db` (document `vision/state`). Republier `index.html` sur la même adresse garde les données.
+- Vercel (dépôt GitHub `kwicl/playbook`) : synchronisation par `api/state.js` et Upstash Redis. Variables Vercel : `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `SYNC_KEY`.
 - Avant une grosse modification, copier `index.html` dans `versions/`.
 - Sauvegardes des données : `sauvegardes/playbook-AAAA-MM-JJ.json`, copie du document `vision/state`. En refaire une avant toute modification du modèle de données.

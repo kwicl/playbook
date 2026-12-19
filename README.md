@@ -4,7 +4,8 @@ Application de suivi de vision sur 11 ans (janvier 2026 à décembre 2036) : une
 
 ## Ouvrir l'application
 - Version en ligne (données enregistrées) : https://claude.ai/artifact/4XQw2vY3AVhj6LF96uvWQJ
-- Version locale : ouvrir `index.html` dans un navigateur. Les données sont alors gardées dans le navigateur uniquement (localStorage, clé `cap2031`).
+- Version Vercel (déployée depuis GitHub `kwicl/playbook`) : données synchronisées entre appareils par `api/state.js` et une base Upstash Redis. Un code secret est demandé une fois par appareil (touche le texte de synchro en haut).
+- Version locale : ouvrir `index.html` dans un navigateur. Les données sont alors gardées dans le navigateur uniquement (localStorage, clé `skyara`).
 
 ## Contenu de l'application
 1. **Carte** : un bandeau par axe (Apprentissage, Immobilier, IA & automatisation, Revenus alternatifs, Capital & Bourse). Rail du temps orange (passé) puis vert (avenir), curseur clignotant sur aujourd'hui.
@@ -15,6 +16,7 @@ Application de suivi de vision sur 11 ans (janvier 2026 à décembre 2036) : une
 
 ## Arborescence
 - `index.html` : toute l'application (HTML, CSS, JavaScript dans un seul fichier)
+- `api/state.js` : synchronisation des données sur Vercel (lecture et enregistrement dans Upstash Redis)
 - `docs/DONNEES.md` : structure des données
 - `docs/JOURNAL.md` : historique des versions
 - `versions/` : sauvegardes de versions précédentes

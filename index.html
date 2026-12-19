@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Playbook</title>
 <meta name="claude:search" content="Carte de vision sur 11 ans en forme de plan de métro vertical, une ligne colorée par objectif. On y planifie des stations et sous-objectifs, on trace le réel à côté du prévu avec des points lumineux orange, et on relie des points de lignes différentes. Suivi chiffré des objectifs, thèmes clair et sombre.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1217,25 +1218,78 @@ try{localStorage.removeItem("cap2031")}catch(e){}
 try{var raw=localStorage.getItem("skyara");state=mergeState(raw?JSON.parse(raw):null)}catch(e){state=defaultState()}
 init();
 setSync(false,"Copie locale uniquement");
+/* Données reçues d'un autre appareil : appliquées sauf pendant une saisie */
+var pend=null;
+function applyRemote(d){
+  var ae=document.activeElement,ed=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+  if(dirty||ed){pend=d;return}
+  pend=null;state=mergeState(d);
+  try{localStorage.setItem("skyara",JSON.stringify(payload()))}catch(e){}
+  if(!ptById(sel))sel=null;
+  renderFilters();renderStage();renderKpis();renderAxes();renderLinks();renderXl();renderObjs();renderCard();
+}
+document.addEventListener("focusout",function(){setTimeout(function(){if(pend)applyRemote(pend)},300)});
+/* Synchronisation hors claude.ai (Vercel) : fichier api/state.js + code secret */
+function vercelSync(){
+  var KN="skyara_key",t0=0,timer=null,el=document.getElementById("sync");
+  var api=function(m,body){
+    return fetch("/api/state",{method:m,cache:"no-store",headers:{"Content-Type":"application/json","x-sync-key":localStorage.getItem(KN)||""},body:body?JSON.stringify(body):undefined})
+      .then(function(r){if(r.status===401){var e=new Error("code");e.code=1;throw e}if(!r.ok)throw new Error("http "+r.status);return r.json()});
+  };
+  var fail=function(e){
+    if(e&&e.code){docRef=null;setSync(false,"Touche ici pour entrer ton code de synchro")}
+    else setSync(false,"Synchro impossible, copie locale seulement");
+  };
+  var pull=function(){
+    if(dirty||!docRef||document.hidden)return;
+    api("GET").then(function(r){
+      if(!r.data||r.t<=t0)return;
+      t0=r.t;
+      if(JSON.stringify(mergeState(r.data))!==JSON.stringify(payload()))applyRemote(r.data);
+      setSync(true,"Enregistré sur tous tes appareils");
+    }).catch(fail);
+  };
+  var start=function(){
+    if(!localStorage.getItem(KN)){setSync(false,"Touche ici pour entrer ton code de synchro");return}
+    setSync(false,"Connexion…");
+    api("GET").then(function(r){
+      docRef={set:function(d){return api("PUT",{data:d}).then(function(x){t0=x.t})}};
+      if(r.data){
+        t0=r.t;state=mergeState(r.data);
+        try{localStorage.setItem("skyara",JSON.stringify(payload()))}catch(e){}
+        var nx=nextSt();sel=nx?nx.id:null;
+        renderFilters();renderStage();renderKpis();renderAxes();renderLinks();renderXl();renderObjs();renderCard();
+        setSync(true,"Enregistré sur tous tes appareils");
+      }else if(raw){
+        /* Base vide : seul un appareil qui a déjà des données l'initialise */
+        return docRef.set(payload()).then(function(){setSync(true,"Enregistré sur tous tes appareils")});
+      }else setSync(true,"Connecté, aucune donnée en ligne pour l'instant");
+      if(!timer){
+        timer=setInterval(pull,15000);
+        document.addEventListener("visibilitychange",pull);
+        window.addEventListener("focus",pull);
+      }
+    }).catch(fail);
+  };
+  el.style.cursor="pointer";
+  el.title="Code de synchronisation";
+  el.onclick=function(){
+    var k=prompt("Code de synchronisation (le même sur tous tes appareils) :","");
+    if(k&&k.trim()){localStorage.setItem(KN,k.trim());start()}
+  };
+  start();
+}
 (async function(){
   try{
-    if(!window.claude||!window.claude.use)return;
+    if(!window.claude||!window.claude.use){vercelSync();return}
+    var NOSYNC="Non connecté : ouvre le lien claude.ai, connecté à ton compte";
     db=await window.claude.use("db");
-    if(!db)return;
+    if(!db){setSync(false,NOSYNC);return}
     docRef=db.doc("vision/state");
     var snap=await docRef.get();
     if(snap.exists){state=mergeState(snap.data());var nx=nextSt();sel=nx?nx.id:null;renderFilters();renderStage();renderKpis();renderAxes();renderLinks();renderXl();renderObjs();renderCard()}
     else{await docRef.set(payload())}
     setSync(true,"Enregistré sur tous tes appareils");
-    var pend=null;
-    var applyRemote=function(d){
-      var ae=document.activeElement,ed=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
-      if(dirty||ed){pend=d;return}
-      pend=null;state=mergeState(d);
-      if(!ptById(sel))sel=null;
-      renderFilters();renderStage();renderKpis();renderAxes();renderLinks();renderXl();renderObjs();renderCard();
-    };
-    document.addEventListener("focusout",function(){setTimeout(function(){if(pend)applyRemote(pend)},300)});
     docRef.onSnapshot(function(sn){
       if(!sn.exists)return;
       var d=sn.data();

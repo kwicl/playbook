@@ -17,6 +17,8 @@
 }
 ```
 
+Sur Vercel, le même objet est stocké dans Upstash Redis, clé `skyara:state`, sous la forme `{ data: <objet ci-dessus>, t: <date d'enregistrement en ms> }`. L'état précédent est gardé dans `skyara:state:precedent`. Le code secret de chaque appareil est dans localStorage, clé `skyara_key`.
+
 Couleurs de bandeau (`k`) : bleu, rouge, violet, turquoise, magenta, indigo, ardoise, noir.
 
 Migrations : un état sans `axes`, `links` ou `k` reçoit les valeurs par défaut. Un état ancien avec `ind` (indicateurs) est converti en `obj`.
