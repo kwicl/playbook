@@ -13,7 +13,9 @@
                m: [{ id, t, d, x (fait) }], log: [{ d, v, n }] }],
   real:     [{ id, t (ce qui s'est passé), d ("AAAA-MM"), a (id du bandeau),
                st (id de la station prévue correspondante, ou ""), n (détails), j ("1" ou "15") }],
-  xl:       [{ id, from, to (id d'une station ou d'un fait réel), n (raison) }]
+  xl:       [{ id, from, to (id d'une station ou d'un fait réel), n (raison) }],
+  im:       null | { cap (capital de départ en DH), d ("AAAA-MM" début), lv: [6 × { m (durée en mois), r (rendement %) }],
+               nd: { "<chemin>": { t (nom du bien), m, r } } }
 }
 ```
 
@@ -28,3 +30,4 @@ Migrations : un état sans `axes`, `links` ou `k` reçoit les valeurs par défau
 Version 5 : ajout de `real` (volet Réel) et `xl` (liaisons entre points). Un état v4 reçoit `real: []` et `xl: []`, rien n'est effacé. Supprimer un point retire ses liaisons `xl` et vide le `st` des faits réels qui le visaient.
 Champ `j` (facultatif) : un point sans `j` reste placé au 15 du mois, comme avant.
 Champ `c` (facultatif) sur `stations` et `obj` : coût `{ t: "acq" (acquisition) | "rev" (revient futur estimé), e: montant estimé en DH, r: dépensé à ce jour en DH, n: détail du calcul }`. Absent = aucun coût saisi.
+Champ `im` (facultatif, 2026-12-19) : arbre immobilier. Chemin d'étape : `"1"` = départ, `"11"` et `"12"` = ses deux suites, et ainsi de suite sur 6 niveaux (63 étapes). `lv` donne la durée et le rendement par année ; `nd` ne garde que les valeurs saisies pour une étape précise (absentes = valeur de l'année). Calcul : gain = investissement × r / 100, capital = investissement + gain, partagé en deux pour les deux étapes suivantes. Un état sans `im` reste valide (`im: null`), rien n'est effacé.
