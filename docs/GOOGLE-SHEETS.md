@@ -2,6 +2,14 @@
 
 Hors claude.ai (par exemple sur Vercel), les données sont enregistrées dans une feuille Google Sheets. Chaque appareil relié à la même feuille retrouve les mêmes données.
 
+## Mise en place faite le 2026-12-19
+
+- Feuille Google `playbook` et projet Apps Script séparé `playbook` (dans script.google.com), relié à la feuille par `FEUILLE_ID`.
+- Déploiement « Synchro Playbook », version 1, Application Web, accès Tout le monde.
+- Le lien `/exec` n'est pas écrit dans ce dépôt : il se trouve dans Apps Script, menu **Déployer > Gérer les déploiements**.
+
+Les étapes ci-dessous servent à refaire l'installation.
+
 ## 1. Créer la feuille
 
 1. Ouvre https://sheets.google.com et crée une feuille vide.

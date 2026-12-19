@@ -15,6 +15,10 @@
 // Mets ici ton code secret : le même que celui tapé sur chaque appareil.
 var CODE = "change-moi";
 
+// Identifiant de la feuille (dans son lien, entre /d/ et /edit).
+// Laisse vide si le script est ouvert depuis la feuille (Extensions > Apps Script).
+var FEUILLE_ID = "";
+
 var PART = 40000;
 
 function sortie(obj) {
@@ -22,7 +26,7 @@ function sortie(obj) {
 }
 
 function onglet(nom) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = FEUILLE_ID ? SpreadsheetApp.openById(FEUILLE_ID) : SpreadsheetApp.getActiveSpreadsheet();
   return ss.getSheetByName(nom) || ss.insertSheet(nom);
 }
 
@@ -70,6 +74,12 @@ function doPost(e) {
   } catch (err) {
     return sortie({ error: String(err.message || err) });
   }
+}
+
+// À lancer une fois depuis l'éditeur (bouton Exécuter) pour autoriser l'accès à la feuille.
+function autoriser() {
+  onglet("etat");
+  return "ok";
 }
 
 function doGet() {
